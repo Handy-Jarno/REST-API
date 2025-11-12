@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gilde Opleidingen Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 600px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h2>Locaties van Gilde Opleidingen</h2>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    
+    const map = L.map('map').setView([51.37, 6.17], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    function addMarker(lat, lon, naam) {
+      L.marker([lat, lon])
+        .addTo(map)
+        .bindPopup(`<b>${naam}</b>`);
+    }
+
+    const locaties = [
+      { naam: "Gilde Opleidingen - Roermond", lat: 51.1942, lon: 5.9878 },
+      { naam: "Gilde Opleidingen - Venlo", lat: 51.3704, lon: 6.1724 },
+      { naam: "Gilde Opleidingen - Weert", lat: 51.2519, lon: 5.7060 }
+    ];
+
+    for (let locatie of locaties) {
+      addMarker(locatie.lat, locatie.lon, locatie.naam);
+    }
+  </script>
+</body>
+</html>
